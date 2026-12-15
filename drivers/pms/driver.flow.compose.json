@@ -298,7 +298,7 @@
         "en": "[[player]] !{{is|is not}} playing"
       },
       "hint": {
-        "en": "Checks the server's current sessions. The player matches when its name contains this text (case-insensitive) or its Player ID is exactly this text."
+        "en": "Checks the server's current sessions. Enter the player's exact name or Player ID; if no player matches exactly, a player whose name contains the text is used. A buffering player counts as playing."
       },
       "args": [
         {
@@ -322,7 +322,7 @@
         "en": "[[player]] !{{is|is not}} paused"
       },
       "hint": {
-        "en": "Checks the server's current sessions. The player matches when its name contains this text (case-insensitive) or its Player ID is exactly this text."
+        "en": "Checks the server's current sessions. Enter the player's exact name or Player ID; if no player matches exactly, a player whose name contains the text is used. A buffering player counts as playing."
       },
       "args": [
         {
