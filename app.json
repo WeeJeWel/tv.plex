@@ -82,7 +82,7 @@
           "en": "A player started streaming"
         },
         "hint": {
-          "en": "This card is started when someone starts streaming media from your server."
+          "en": "This card is started when someone starts streaming media from your server, including when playback is resumed after a pause. Use the 'Resumed' tag, or the 'A player resumed streaming' card, to tell them apart."
         },
         "tokens": [
           {
@@ -141,6 +141,14 @@
             "example": {
               "en": "john@doe.com"
             }
+          },
+          {
+            "type": "boolean",
+            "name": "resumed",
+            "title": {
+              "en": "Resumed"
+            },
+            "example": false
           }
         ],
         "args": [
@@ -158,6 +166,74 @@
         },
         "hint": {
           "en": "This card is started when someone pauses streaming media from your server."
+        },
+        "tokens": [
+          {
+            "type": "string",
+            "name": "playerTitle",
+            "title": {
+              "en": "Player Name"
+            },
+            "example": {
+              "en": "Emile's iPhone"
+            }
+          },
+          {
+            "type": "string",
+            "name": "playerId",
+            "title": {
+              "en": "Player ID"
+            },
+            "example": {
+              "en": "f658383a-63c2-4d9c-b031-1ae346e6fc26"
+            }
+          },
+          {
+            "type": "string",
+            "name": "playerAddress",
+            "title": {
+              "en": "Player Address"
+            },
+            "example": {
+              "en": "182.168.1.23"
+            }
+          },
+          {
+            "type": "string",
+            "name": "mediaTitle",
+            "title": {
+              "en": "Media"
+            },
+            "example": {
+              "en": "Star Wars IV - A new hope"
+            }
+          },
+          {
+            "type": "string",
+            "name": "userTitle",
+            "title": {
+              "en": "User"
+            },
+            "example": {
+              "en": "john@doe.com"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pms"
+          }
+        ]
+      },
+      {
+        "id": "player_resume",
+        "title": {
+          "en": "A player resumed streaming"
+        },
+        "hint": {
+          "en": "This card is started when someone resumes streaming media from your server after a pause."
         },
         "tokens": [
           {
@@ -284,6 +360,66 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=pms"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "player_is_playing",
+        "title": {
+          "en": "A player !{{is|is not}} playing"
+        },
+        "titleFormatted": {
+          "en": "[[player]] !{{is|is not}} playing"
+        },
+        "hint": {
+          "en": "Checks the server's current sessions. The player matches when its name contains this text (case-insensitive) or its Player ID is exactly this text."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pms"
+          },
+          {
+            "type": "text",
+            "name": "player",
+            "title": {
+              "en": "Player"
+            },
+            "placeholder": {
+              "en": "Player name or ID"
+            }
+          }
+        ]
+      },
+      {
+        "id": "player_is_paused",
+        "title": {
+          "en": "A player !{{is|is not}} paused"
+        },
+        "titleFormatted": {
+          "en": "[[player]] !{{is|is not}} paused"
+        },
+        "hint": {
+          "en": "Checks the server's current sessions. The player matches when its name contains this text (case-insensitive) or its Player ID is exactly this text."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=pms"
+          },
+          {
+            "type": "text",
+            "name": "player",
+            "title": {
+              "en": "Player"
+            },
+            "placeholder": {
+              "en": "Player name or ID"
+            }
           }
         ]
       }
